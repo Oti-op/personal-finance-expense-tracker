@@ -1,20 +1,16 @@
-from sqlmodel import Field, SQLModel, create_engine
+from sqlmodel import Session, SQLModel, create_engine, select, Field
+from typing import Optional, List
+from datetime import datetime
 
-class expense(SQLModel, table = True):
-    id: int | None = Field(default=None, primary_key=True)
-    item: str
-    price: float
+class Expense(SQLModel, table=True):
+    name: str
+    amount: float
     category: str
+    date: datetime = Field(default_factory=datetime.utcnow)
+    id: Optional[int] = Field(default=None, primary_key=True)
 
-sqlite_file_name = "database.db"
-sqlite_url = f"sqlite:///{sqlite_file_name}"
+class readExpense(Expense):
+    id: Optional[int] = None
 
-engine = create_engine(sqlite_url, echo=True)
-
-
-def create_db_and_tables():  
-    SQLModel.metadata.create_all(engine)  
-
-
-if __name__ == "__main__":  
-    create_db_and_tables()
+class createExpense(Expense):
+    pass
