@@ -1,16 +1,18 @@
-from sqlmodel import Session, SQLModel, create_engine, select, Field
-from typing import Optional, List
+from typing import Optional
 from datetime import datetime
+from sqlmodel import SQLModel, Field
 
-class Expense(SQLModel, table=True):
+class ExpenseBase(SQLModel):
     name: str
     amount: float
     category: str
     date: datetime = Field(default_factory=datetime.utcnow)
+
+class Expense(ExpenseBase, table=True):
     id: Optional[int] = Field(default=None, primary_key=True)
 
-class readExpense(Expense):
-    id: Optional[int] = None
-
-class createExpense(Expense):
+class ExpenseCreate(ExpenseBase):
     pass
+
+class ExpenseRead(ExpenseBase):
+    id: Optional[int] = None
